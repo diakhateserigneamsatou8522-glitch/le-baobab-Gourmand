@@ -70,6 +70,7 @@ Ouvrir ensuite http://localhost:8000 dans un navigateur. On peut aussi ouvrir di
 - Animation en cascade des témoignages (délai de 500ms)
 - Animation des étoiles des témoignages (apparition une par une)
 - Calcul automatique du total de la commande en FCFA
+- Envoi du message de contact et de la commande par WhatsApp (message prérempli vers le numéro du restaurant, défini par `WHATSAPP_NUMERO` dans `js/script.js`)
 - Navbar qui change de couleur au scroll
 - Effet hover sur les cartes plats (zoom image + ombre)
 - Bouton Commander qui redirige vers le formulaire de commande

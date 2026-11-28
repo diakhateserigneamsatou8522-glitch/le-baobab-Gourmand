@@ -1,3 +1,12 @@
+// Numéro WhatsApp du restaurant (format international, sans + ni espaces).
+// Les formulaires de contact et de commande ouvrent WhatsApp avec un message prérempli vers ce numéro.
+var WHATSAPP_NUMERO = '221778559862';
+
+function ouvrirWhatsApp(texte) {
+    var url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texte);
+    window.open(url, '_blank', 'noopener');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     var btnTop = document.querySelector('#btn-top');
     if (btnTop) {
@@ -85,6 +94,13 @@ document.addEventListener('DOMContentLoaded', function () {
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             if (valider(nom, nom.value.trim() !== '', 'nom-error') & valider(email, emailRegex.test(email.value.trim()), 'email-error') & valider(sujet, sujet.value !== '', 'sujet-error') & valider(msg, msg.value.trim() !== '', 'message-error')) {
+                var tel = document.querySelector('#telephone');
+                ouvrirWhatsApp('Bonjour Le Baobab Gourmand,\n\n' +
+                    'Nom : ' + nom.value.trim() + '\n' +
+                    'Email : ' + email.value.trim() + '\n' +
+                    (tel && tel.value.trim() ? 'Téléphone : ' + tel.value.trim() + '\n' : '') +
+                    'Sujet : ' + sujet.options[sujet.selectedIndex].text + '\n\n' +
+                    msg.value.trim());
                 document.querySelector('#success-alert').classList.remove('d-none'); form.reset();
                 [nom, email, sujet, msg].forEach(function (i) { i.classList.remove('is-valid', 'is-invalid'); });
                 setTimeout(function () { document.querySelector('#success-alert').classList.add('d-none'); }, 5000);
@@ -111,6 +127,10 @@ document.addEventListener('DOMContentLoaded', function () {
             var ok = false; items.forEach(function (i) { if (i.checked) ok = true; });
             if (!ok) { if (cmdErreur) cmdErreur.classList.remove('d-none'); return; }
             if (cmdErreur) cmdErreur.classList.add('d-none');
+            var lignes = [];
+            items.forEach(function (i) { if (i.checked) lignes.push('- ' + i.dataset.nom + ' : ' + parseInt(i.value).toLocaleString('fr-FR') + ' FCFA'); });
+            ouvrirWhatsApp('Bonjour Le Baobab Gourmand, je souhaite commander :\n' + lignes.join('\n') +
+                '\n\nTotal : ' + totalEl.textContent + '\nAdresse de livraison : ' + adr.value.trim());
             cmdAlert.classList.remove('d-none'); cmdForm.reset(); totalEl.textContent = '0 FCFA'; adr.classList.remove('is-valid');
             setTimeout(function () { cmdAlert.classList.add('d-none'); }, 5000);
         });
