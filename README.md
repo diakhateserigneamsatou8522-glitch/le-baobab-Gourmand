@@ -55,7 +55,7 @@ Ouvrir ensuite http://localhost:8000 dans un navigateur. On peut aussi ouvrir di
 | Page | Fichier | Description |
 |------|---------|-------------|
 | Accueil | index.html | Bannière hero, carousel 4 slides, cartes coups de cœur (5 plats), témoignages clients (4 avis) |
-| Menu | manu.html | Carte complète avec filtre dynamique par catégorie (Tous, Entrées, Plats, Desserts, Boissons), bouton Commander sur chaque carte |
+| Menu | menu.html | Carte complète avec filtre dynamique par catégorie (Tous, Entrées, Plats, Desserts, Boissons), bouton Commander sur chaque carte |
 | À propos | about.html | Histoire du restaurant, équipe, valeurs, distinctions, galerie photos |
 | Contact | contact.html | Formulaire de contact validé en JS, formulaire de commande avec calcul du total en FCFA, carte Google Maps, coordonnées |
 
@@ -82,7 +82,8 @@ Ouvrir ensuite http://localhost:8000 dans un navigateur. On peut aussi ouvrir di
 ```
 le-baobab-Gourmand/
 ├── index.html          # Accueil
-├── manu.html           # Menu
+├── menu.html           # Menu
+├── manu.html           # Redirection vers menu.html (ancienne adresse)
 ├── about.html          # À propos
 ├── contact.html        # Contact & commande
 ├── css/

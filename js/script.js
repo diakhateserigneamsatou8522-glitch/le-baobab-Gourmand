@@ -102,12 +102,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     var cmdForm = document.querySelector('#commande-form');
     if (cmdForm) {
-        var adr = document.querySelector('#adresse'), cmdAlert = document.querySelector('#commande-alert');
+        var adr = document.querySelector('#adresse'), cmdAlert = document.querySelector('#commande-alert'), cmdErreur = document.querySelector('#commande-erreur');
+        // Masquer le message d'erreur dès qu'un article est coché
+        items.forEach(function (i) { i.addEventListener('change', function () { if (i.checked && cmdErreur) cmdErreur.classList.add('d-none'); }); });
         cmdForm.addEventListener('submit', function (e) {
             e.preventDefault();
             if (adr.value.trim() === '') { adr.classList.add('is-invalid'); return; } else { adr.classList.remove('is-invalid'); adr.classList.add('is-valid'); }
             var ok = false; items.forEach(function (i) { if (i.checked) ok = true; });
-            if (!ok) { alert('Veuillez sélectionner au moins un article.'); return; }
+            if (!ok) { if (cmdErreur) cmdErreur.classList.remove('d-none'); return; }
+            if (cmdErreur) cmdErreur.classList.add('d-none');
             cmdAlert.classList.remove('d-none'); cmdForm.reset(); totalEl.textContent = '0 FCFA'; adr.classList.remove('is-valid');
             setTimeout(function () { cmdAlert.classList.add('d-none'); }, 5000);
         });
