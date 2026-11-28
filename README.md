@@ -25,7 +25,17 @@ Il vise à offrir une expérience utilisateur fluide avec une interface élégan
 
 ## Site en ligne
 
-[Voir le site en ligne](https://diakhateserigneamsatou8522-glitch.github.io/le-baobab-gourmand/)
+[Voir le site en ligne](https://diakhateserigneamsatou8522-glitch.github.io/le-baobab-Gourmand/)
+
+## Lancer le site en local
+
+```bash
+git clone https://github.com/diakhateserigneamsatou8522-glitch/le-baobab-Gourmand.git
+cd le-baobab-Gourmand
+python -m http.server 8000
+```
+
+Ouvrir ensuite http://localhost:8000 dans un navigateur. On peut aussi ouvrir directement `index.html`.
 
 ---
 
@@ -46,7 +56,7 @@ Il vise à offrir une expérience utilisateur fluide avec une interface élégan
 |------|---------|-------------|
 | Accueil | index.html | Bannière hero, carousel 4 slides, cartes coups de cœur (5 plats), témoignages clients (4 avis) |
 | Menu | manu.html | Carte complète avec filtre dynamique par catégorie (Tous, Entrées, Plats, Desserts, Boissons), bouton Commander sur chaque carte |
-| À propos | about.html | Histoire du restaurant, équipe, valeurs, galerie photos |
+| À propos | about.html | Histoire du restaurant, équipe, valeurs, distinctions, galerie photos |
 | Contact | contact.html | Formulaire de contact validé en JS, formulaire de commande avec calcul du total en FCFA, carte Google Maps, coordonnées |
 
 ---
@@ -68,45 +78,75 @@ Il vise à offrir une expérience utilisateur fluide avec une interface élégan
 ---
 
 ## Structure des fichiers
-le-baobab-gourmand/
-├── index.html
-├── manu.html
-├── about.html
-├── contact.html
-├── style.css
-├── script.js
-├── images/
-│   ├── cuisine.png
-│   ├── jen.png.jpg
-│   ├── res.png.jpg
-│   ├── ikong.png
-│   ├── yassa.png
-│   ├── mbaxal.png
-│   ├── boudd.png
-│   ├── boud.png
-│   ├── jen4.png
-│   ├── boisson.png
-│   ├── dessert.png
-│   ├── poulet.png
-│   ├── vian.png
-│   ├── Chicken.png
-│   ├── mbaxale.png
-│   ├── pastels.png
-│   ├── accras.png
-│   ├── nems.png
-│   ├── salad.png
-│   ├── domo.png
-│   ├── soupe.png
-│   ├── gâteau.png
-│   ├── deser.png
-│   ├── choco.png
-│   ├── bissape.png
-│   ├── bouy.png
-│   ├── mang.png
-│   ├── manth.png
-│   └── nos-specialites.png
-├── rapport-conception.pdf
+
+```
+le-baobab-Gourmand/
+├── index.html          # Accueil
+├── manu.html           # Menu
+├── about.html          # À propos
+├── contact.html        # Contact & commande
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── images/             # 45 images (JPEG, WebP, AVIF)
 └── README.md
+```
+
+> **Note :** le rapport de conception (`rapport-conception.pdf`) n'est pas encore présent dans le dépôt.
+
+<details>
+<summary>Liste des 45 images</summary>
+
+```
+images/ambiance.webp
+images/ban.jpg
+images/baobab.jpg
+images/bissape.jpg
+images/boisson.avif
+images/boud.jpg
+images/boudd.webp
+images/bouy.webp
+images/chicken.jpg
+images/choco.jpg
+images/conv.webp
+images/cuisine.webp
+images/deser.jpg
+images/dessert.jpg
+images/domo.jpg
+images/equipe.webp
+images/firire.jpg
+images/gateau.jpg
+images/ikong.jpg
+images/jen.jpg
+images/jen4.jpg
+images/mang.jpg
+images/manth.jpg
+images/mbaxal.jpg
+images/mbaxale.jpg
+images/nems.jpg
+images/poulet.jpg
+images/prep.webp
+images/ragou.jpg
+images/res.jpg
+images/sal.webp
+images/salad.jpg
+images/sall.jpg
+images/screenshot-about-2.jpg
+images/screenshot-about.jpg
+images/screenshot-accueil.jpg
+images/screenshot-contact-2.jpg
+images/screenshot-contact.jpg
+images/screenshot-manu.jpg
+images/soupe.jpg
+images/terrasse.jpg
+images/via.jpg
+images/vian.jpg
+images/yaasa.jpg
+images/yassa.jpg
+```
+
+</details>
 
 ---
 
